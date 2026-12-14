@@ -15,6 +15,17 @@ class Visualization:
         total_count,
         elapsed_time
     ):
+        """
+        Отображает информацию о текущем заклинании.
+
+        :param spell: Текущее заклинание.
+
+        :param completed_count: Количество выполненных заклинаний.
+
+        :param total_count: Общее количество заклинаний.
+
+        :param elapsed_time: Время с начала тренировки в секундах.
+        """
         print()
         print('==============================================')
         print()
@@ -34,6 +45,13 @@ class Visualization:
 
     @staticmethod
     def show_results(statistics, mode):
+        """
+        Отображает итоговые результаты тренировки.
+
+        :param statistics: Объект со статистикой тренировки.
+
+        :param mode: Выбранный режим тренировки.
+        """
         print()
         print('================ РЕЗУЛЬТАТЫ =================')
         print()
@@ -64,6 +82,28 @@ class Visualization:
                 f'Среднее время реакции: '
                 f'{statistics.average_time():.2f} сек.'
             )
+
+
+    @staticmethod
+    def show_spell_info(spells):
+        """
+        Отображает подробную информацию о заклинаниях.
+
+        :param spells: Список объектов класса Spell.
+        """
+        print()
+        print('================ ЗАКЛИНАНИЯ ================')
+
+        for spell in spells:
+            print()
+            print(f'Заклинание: {spell.name}')
+            print(
+                'Комбинация:',
+                ''.join(spell.combination),
+                '+ R'
+            )
+            print(f'Описание: {spell.description}')
+            print('--------------------------------------------')
 
 
 if __name__ == '__main__':
